@@ -55,7 +55,6 @@ values. Two known costs:
 | A browser playground (Go → WebAssembly) | The biggest adoption step: try रत्न with no install |
 | Saved bytecode (`.rac` files, like `.pyc`) | Skip compiling on every run |
 | AI bytecode optimizer | On hold (see [DECISIONS.md](DECISIONS.md)) |
-| `git` | The project is not a git repository. The only backup is `../ratna_backup_before_vm_20261130_1228`, from before the VM |
 
 ## Positioning
 
