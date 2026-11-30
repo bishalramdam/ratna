@@ -1,0 +1,7 @@
+# a module: its top-level names become the शब्दकोश that ल्याउ returns
+_निजी = "गोप्य"          # starts with "_": private, not exported
+आधार = १०
+काम जोड्ने(क) क + आधार सकियो
+काम गोप्य_पढ() _निजी सकियो
+काम लागू_गर(सूची, f) बदल(सूची, f) सकियो
+"सहायक लोड भयो" भन

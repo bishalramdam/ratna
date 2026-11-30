@@ -1,0 +1,31 @@
+<idea-plugin>
+  <id>ratna.nepali-typing</id>
+  <name>Ratna Nepali Typing (रत्न नेपाली टाइपिङ)</name>
+  <version>0.2.0</version>
+  <vendor>ratna</vendor>
+  <description><![CDATA[
+    Type Nepali in <code>.ra</code> files with English letters, the way lekhnus.com works:
+    <code>namaste</code> becomes <code>नमस्ते</code> while you type.
+    Press <b>⌃⌥K</b> (Edit → Toggle Nepali Typing) to switch to English and back.
+  ]]></description>
+  <idea-version since-build="243"/>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lang</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <!-- "after lookup": in front of the completion popup's own key handler,
+         so a key typed while the popup is open still reaches us -->
+    <editorTypedHandler implementationClass="ratna.lekh.NepaliTypedActionHandler"
+                        order="after lookup, after inline.completion"/>
+    <editorActionHandler action="EditorBackSpace" implementationClass="ratna.lekh.NepaliBackspaceHandler" order="first"/>
+  </extensions>
+
+  <actions>
+    <action id="Ratna.ToggleNepaliTyping" class="ratna.lekh.ToggleNepaliAction"
+            text="Toggle Nepali Typing (रत्न)" description="Switch .ra files between Nepali and English typing">
+      <keyboard-shortcut keymap="$default" first-keystroke="control alt K"/>
+      <add-to-group group-id="EditMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>

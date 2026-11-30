@@ -1,0 +1,2 @@
+# GitHub has no रत्न grammar; Ruby is the closest (# comments, "#{…}" strings).
+*.ra linguist-language=Ruby

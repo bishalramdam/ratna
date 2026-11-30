@@ -1,0 +1,268 @@
+<!-- रत्न Live Templates for GoLand / PyCharm / WebStorm. Type the abbreviation, then Tab. -->
+<templateSet group="Ratna">
+  <template name="kaam" value="काम" description="काम  (function)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="sakiyo" value="सकियो" description="सकियो  (end)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="bhane" value="भने" description="भने  (if)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="natra" value="नत्र" description="नत्र  (else)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="hunjel" value="हुन्जेल" description="हुन्जेल  (while)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="harek" value="हरेक" description="हरेक  (each)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="maa" value="मा" description="मा  (in)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="pharkau" value="फर्काउ" description="फर्काउ  (return)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="rok" value="रोक" description="रोक  (break)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="arko" value="अर्को" description="अर्को  (next)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="sahi" value="सही" description="सही  (true)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="galat" value="गलत" description="गलत  (false)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="khali" value="खाली" description="खाली  (nil)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="ra" value="र" description="र  (and)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="wa" value="वा" description="वा  (or)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="hoina" value="होइन" description="होइन  (not)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="bhan" value="भन" description="भन  (print)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="sodh" value="सोध" description="सोध  (read a line)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="lambai" value="लम्बाइ" description="लम्बाइ  (length)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="thap" value="थप" description="थप  (push)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="hatau" value="हटाउ" description="हटाउ  (pop)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="pahilo" value="पहिलो" description="पहिलो  (first)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="antim" value="अन्तिम" description="अन्तिम  (last)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="ulto" value="उल्टो" description="उल्टो  (reverse)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="milau" value="मिलाउ" description="मिलाउ  (sort)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="jamma" value="जम्मा" description="जम्मा  (sum)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="jod" value="जोड" description="जोड  (join)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="badal" value="बदल" description="बदल  (map)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="chhan" value="छान" description="छान  (filter)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="sanchaharu" value="साँचाहरू" description="साँचाहरू  (keys)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="manharu" value="मानहरू" description="मानहरू  (values)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="chha" value="छ?" description="छ?  (include?)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="kisim" value="किसिम" description="किसिम  (type of)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="shabda" value="शब्द" description="शब्द  (to text)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="sankhya" value="संख्या" description="संख्या  (to integer)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="dashamlab" value="दशमलव" description="दशमलव  (to float)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="tukra" value="टुक्रा" description="टुक्रा  (split)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="golai" value="गोलाइ" description="गोलाइ  (round)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="thulo" value="ठूलो" description="ठूलो  (max)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="sano" value="सानो" description="सानो  (min)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="chittha" value="चिट्ठा" description="चिट्ठा  (random)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="file_padh" value="फाइल_पढ" description="फाइल_पढ  (read file)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="tarkaharu" value="तर्कहरू" description="तर्कहरू  (command-line args)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="niska" value="निस्क" description="निस्क  (exit)" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="def" value="काम $NAME$($ARGS$)&#10;  $END$&#10;सकियो" description="काम नाम(…) … सकियो" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue='"नाम"' alwaysStopAt="true" />
+    <variable name="ARGS" expression="" defaultValue='""' alwaysStopAt="true" />
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="fn" value="काम($ARGS$) $END$ सकियो" description="काम(…) … सकियो (function value)" toReformat="false" toShortenFQNames="false">
+    <variable name="ARGS" expression="" defaultValue='"x"' alwaysStopAt="true" />
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="if" value="$COND$ भने&#10;  $END$&#10;सकियो" description="… भने … सकियो" toReformat="false" toShortenFQNames="false">
+    <variable name="COND" expression="" defaultValue='""' alwaysStopAt="true" />
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="ifelse" value="$COND$ भने&#10;  $THEN$&#10;नत्र&#10;  $END$&#10;सकियो" description="… भने … नत्र … सकियो" toReformat="false" toShortenFQNames="false">
+    <variable name="COND" expression="" defaultValue='""' alwaysStopAt="true" />
+    <variable name="THEN" expression="" defaultValue='""' alwaysStopAt="true" />
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="while" value="$COND$ हुन्जेल&#10;  $END$&#10;सकियो" description="… हुन्जेल … सकियो" toReformat="false" toShortenFQNames="false">
+    <variable name="COND" expression="" defaultValue='""' alwaysStopAt="true" />
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="each" value="$LIST$ मा हरेक $X$&#10;  $END$&#10;सकियो" description="… मा हरेक x … सकियो" toReformat="false" toShortenFQNames="false">
+    <variable name="LIST" expression="" defaultValue='""' alwaysStopAt="true" />
+    <variable name="X" expression="" defaultValue='"x"' alwaysStopAt="true" />
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+  <template name="puts" value='"$TEXT$" भन$END$' description='"…" भन' toReformat="false" toShortenFQNames="false">
+    <variable name="TEXT" expression="" defaultValue='""' alwaysStopAt="true" />
+    <context>
+      <option name="OTHER" value="true" />
+    </context>
+  </template>
+</templateSet>

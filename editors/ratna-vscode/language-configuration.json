@@ -1,0 +1,30 @@
+{
+  "comments": { "lineComment": "#" },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "wordPattern": "(-?[0-9०-९]+(?:\\.[0-9०-९]+)?)|([^`~!@#$%^&*()\\-=+\\[{\\]}\\\\|;:'\",.<>/\\s।]+\\??)",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?!.*(?:^|\\s)सकियो\\s*(?:#.*)?$)(?:काम(?:\\s|\\().*|.*\\s(?:भने|हुन्जेल)|.*\\sमा\\s+हरेक\\s+.*|नत्र(?:\\s.*)?)\\s*(?:#.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:सकियो|नत्र)(?:\\s|$|#)"
+  },
+  "folding": {
+    "offSide": true
+  }
+}

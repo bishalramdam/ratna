@@ -1,0 +1,3 @@
+# "../" is found from THIS file's folder, not from where ratna was started
+ह = "../सहायक.ra" ल्याउ
+काम ग_काम() ह.जोड्ने(१) सकियो

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "रत्न (Ratna)",
+  "scopeName": "source.ratna",
+  "fileTypes": ["ra"],
+  "comment": "Word edges use \\p{L}\\p{M}\\p{N} look-arounds, not \\b: a Devanagari vowel sign (मात्रा) is a Unicode Mark, and \\b would split a word at it.",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string-double" },
+    { "include": "#string-single" },
+    { "include": "#function-definition" },
+    { "include": "#each-loop" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#word-operators" },
+    { "include": "#builtins" },
+    { "include": "#members" },
+    { "include": "#function-call" },
+    { "include": "#hash-key" },
+    { "include": "#assignment-target" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" },
+    { "include": "#braces" }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(#).*$",
+      "name": "comment.line.number-sign.ratna",
+      "captures": { "1": { "name": "punctuation.definition.comment.ratna" } }
+    },
+
+    "string-double": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.ratna",
+      "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.ratna" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.string.end.ratna" } },
+      "patterns": [{ "include": "#escape" }, { "include": "#interpolation" }]
+    },
+    "string-single": {
+      "begin": "'",
+      "end": "'",
+      "name": "string.quoted.single.ratna",
+      "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.ratna" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.string.end.ratna" } },
+      "patterns": [{ "include": "#escape" }, { "include": "#interpolation" }]
+    },
+    "escape": {
+      "match": "\\\\.",
+      "name": "constant.character.escape.ratna"
+    },
+    "interpolation": {
+      "comment": "\"नमस्ते #{नाम}\": the part inside #{ } is code",
+      "begin": "#\\{",
+      "end": "\\}",
+      "name": "meta.interpolation.ratna",
+      "contentName": "source.ratna",
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.ratna" } },
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.ratna" } },
+      "patterns": [{ "include": "#braces" }, { "include": "$self" }]
+    },
+    "braces": {
+      "comment": "keeps a { } inside #{ } from ending the interpolation early",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.braces.begin.ratna" } },
+      "endCaptures": { "0": { "name": "punctuation.section.braces.end.ratna" } },
+      "patterns": [{ "include": "$self" }]
+    },
+
+    "function-definition": {
+      "patterns": [
+        {
+          "comment": "काम नाम(क, ख)   and   काम(क, ख)",
+          "begin": "(?<![\\p{L}\\p{M}\\p{N}_])(काम)(?![\\p{L}\\p{M}\\p{N}_?])(?:\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*\\??))?\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "storage.type.function.ratna keyword.declaration.function.ratna" },
+            "2": { "name": "entity.name.function.ratna" },
+            "3": { "name": "punctuation.definition.parameters.begin.ratna" }
+          },
+          "end": "\\)",
+          "endCaptures": { "0": { "name": "punctuation.definition.parameters.end.ratna" } },
+          "name": "meta.function.ratna",
+          "patterns": [
+            { "match": "[\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*", "name": "variable.parameter.function.ratna" },
+            { "match": ",", "name": "punctuation.separator.parameters.ratna" }
+          ]
+        },
+        {
+          "comment": "काम नाम   (no parameters)",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(काम)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*\\??)",
+          "captures": {
+            "1": { "name": "storage.type.function.ratna keyword.declaration.function.ratna" },
+            "2": { "name": "entity.name.function.ratna" }
+          }
+        }
+      ]
+    },
+
+    "each-loop": {
+      "comment": "सूची मा हरेक x   /   शब्दकोश मा हरेक साँचो, मान",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(मा)\\s+(हरेक)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*)(?:\\s*(,)\\s*([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*))?",
+      "captures": {
+        "1": { "name": "keyword.control.loop.ratna" },
+        "2": { "name": "keyword.control.loop.ratna" },
+        "3": { "name": "variable.parameter.loop.ratna" },
+        "4": { "name": "punctuation.separator.ratna" },
+        "5": { "name": "variable.parameter.loop.ratna" }
+      }
+    },
+
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(भने|नत्र)(?![\\p{L}\\p{M}\\p{N}_?])",
+          "name": "keyword.control.conditional.ratna"
+        },
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(हुन्जेल|हरेक|मा)(?![\\p{L}\\p{M}\\p{N}_?])",
+          "name": "keyword.control.loop.ratna"
+        },
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(फर्काउ|रोक|अर्को)(?![\\p{L}\\p{M}\\p{N}_?])",
+          "name": "keyword.control.flow.ratna"
+        },
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(सकियो)(?![\\p{L}\\p{M}\\p{N}_?])",
+          "name": "keyword.control.end.ratna"
+        },
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(काम)(?![\\p{L}\\p{M}\\p{N}_?])",
+          "name": "storage.type.function.ratna keyword.declaration.function.ratna"
+        }
+      ]
+    },
+
+    "constants": {
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(सही|गलत|खाली)(?![\\p{L}\\p{M}\\p{N}_?])",
+      "name": "constant.language.ratna"
+    },
+
+    "word-operators": {
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(र|वा|होइन)(?![\\p{L}\\p{M}\\p{N}_?])",
+      "name": "keyword.operator.logical.ratna"
+    },
+
+    "builtins": {
+      "patterns": [
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(भन|सोध|लम्बाइ|थप|हटाउ|पहिलो|अन्तिम|उल्टो|मिलाउ|जम्मा|जोड|बदल|छान|साँचाहरू|मानहरू|किसिम|शब्द|संख्या|दशमलव|टुक्रा|गोलाइ|ठूलो|सानो|चिट्ठा|फाइल_पढ|तर्कहरू|निस्क|सर्भर|सुरक्षित|ल्याउ)(?![\\p{L}\\p{M}\\p{N}_?])",
+          "name": "support.function.builtin.ratna"
+        },
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(छ\\?)",
+          "name": "support.function.builtin.ratna"
+        }
+      ]
+    },
+
+    "members": {
+      "patterns": [
+        {
+          "comment": "x.नाम(…): a call written with a dot",
+          "match": "(\\.)([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*\\??)(?=\\()",
+          "captures": {
+            "1": { "name": "punctuation.accessor.ratna" },
+            "2": { "name": "entity.name.function.member.ratna" }
+          }
+        },
+        {
+          "comment": "x.नाम: a dictionary key, or a builtin like .लम्बाइ",
+          "match": "(\\.)([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*\\??)",
+          "captures": {
+            "1": { "name": "punctuation.accessor.ratna" },
+            "2": { "patterns": [{ "include": "#builtins" }, { "match": ".+", "name": "variable.other.property.ratna" }] }
+          }
+        }
+      ]
+    },
+
+    "function-call": {
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*\\??)(?=\\()",
+      "name": "entity.name.function.call.ratna"
+    },
+
+    "hash-key": {
+      "comment": "{नाम: \"राम\"}",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*)\\s*(:)",
+      "captures": {
+        "1": { "name": "variable.other.property.key.ratna" },
+        "2": { "name": "punctuation.separator.key-value.ratna" }
+      }
+    },
+
+    "assignment-target": {
+      "comment": "उमेर = २५,  गन += १",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_.])([\\p{L}_][\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}]*)(?=\\s*[+\\-*/]?=(?!=))",
+      "name": "variable.other.assignment.ratna"
+    },
+
+    "numbers": {
+      "comment": "०-९ and 0-9; 1..5 is a range, not a decimal",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])[0-9०-९]+(?:\\.[0-9०-९]+)?",
+      "name": "constant.numeric.ratna"
+    },
+
+    "operators": {
+      "patterns": [
+        { "match": "\\.\\.", "name": "keyword.operator.range.ratna" },
+        { "match": "==|!=|<=|>=|<|>", "name": "keyword.operator.comparison.ratna" },
+        { "match": "[+\\-*/]=", "name": "keyword.operator.assignment.compound.ratna" },
+        { "match": "=", "name": "keyword.operator.assignment.ratna" },
+        { "match": "[+\\-*/%]", "name": "keyword.operator.arithmetic.ratna" },
+        { "match": "!", "name": "keyword.operator.logical.ratna" }
+      ]
+    },
+
+    "punctuation": {
+      "patterns": [
+        { "match": "[।;]", "name": "punctuation.terminator.statement.ratna" },
+        { "match": ",", "name": "punctuation.separator.ratna" },
+        { "match": "[()\\[\\]]", "name": "punctuation.section.brackets.ratna" }
+      ]
+    }
+  }
+}

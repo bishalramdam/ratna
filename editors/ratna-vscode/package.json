@@ -1,0 +1,31 @@
+{
+  "name": "ratna",
+  "displayName": "रत्न (Ratna)",
+  "description": "Syntax highlighting, indentation and snippets for the रत्न programming language (.ra)",
+  "version": "0.1.0",
+  "publisher": "ratna-lang",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ratna",
+        "aliases": ["रत्न", "Ratna", "ratna"],
+        "extensions": [".ra"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ratna",
+        "scopeName": "source.ratna",
+        "path": "./syntaxes/ratna.tmLanguage.json",
+        "embeddedLanguages": { "meta.interpolation.ratna": "ratna" }
+      }
+    ],
+    "snippets": [
+      { "language": "ratna", "path": "./snippets/ratna.json" }
+    ]
+  }
+}

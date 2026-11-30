@@ -1,0 +1,3 @@
+# a module may use a builtin's name for its own function; only this module sees it
+काम थप(x) "मेरो थप #{x}" सकियो
+काम प्रयोग() थप(१) सकियो

@@ -1,0 +1,14 @@
+/ratna
+bench/bin/
+*.out
+*.test
+
+# Nepali typing plugin build output
+editors/goland-nepali-typing/build/
+
+# IDE settings (per machine)
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
