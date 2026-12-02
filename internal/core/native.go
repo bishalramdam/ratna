@@ -23,6 +23,11 @@ func addNative(module, name string, fn object.BuiltinFunction) {
 	natives[module] = append(natives[module], Native{name, &object.Builtin{Name: name, Fn: fn}})
 }
 
+// RegisterNative adds a Go-backed module from outside the core. Code outside
+// this Go module reaches it through api.RegisterNative (package ratna/api),
+// for example the रूप UI framework, a separate project. Call it before running.
+func RegisterNative(module, name string, fn object.BuiltinFunction) { addNative(module, name, fn) }
+
 // addNativeValue registers a plain value, such as a constant.
 func addNativeValue(module, name string, v object.Object) {
 	natives[module] = append(natives[module], Native{name, v})

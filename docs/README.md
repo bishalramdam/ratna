@@ -27,6 +27,7 @@ ratna/
 ├── tests/          whole-program tests: every example, the self-hosted interpreter
 ├── examples/       example programs; examples/मोड्युल/ uses ल्याउ
 ├── selfhost/       रत्न written in रत्न
+├── api/            the public Go API for programs that embed or extend रत्न
 ├── editors/        VS Code/JetBrains grammar, GoLand templates and typing plugin
 ├── bench/          benchmarks against Python, Ruby, Go, Rust
 └── docs/           these docs
@@ -51,6 +52,7 @@ program, not a Go library.
 | Syntax highlighting (VS Code, JetBrains) | `editors/ratna-vscode/` | done |
 | Nepali typing in GoLand (Lekhnus-style) | `editors/goland-nepali-typing/` | done |
 | Benchmarks against Python, Ruby, Go, Rust | `bench/` | done |
+| Public Go API for embedders (used by the रूप UI framework, a separate project in `../rup`) | `api/` | first version |
 
 Numbers, as of today:
 
