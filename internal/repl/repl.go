@@ -11,6 +11,7 @@ import (
 	"ratna/internal/nepali"
 	"ratna/internal/object"
 	"ratna/internal/parser"
+	"ratna/internal/version"
 	"strings"
 )
 
@@ -21,7 +22,7 @@ const (
 	goodbyeWord = "बिदा"
 )
 
-const banner = `रत्न ०.१ — नेपालीमा प्रोग्राम लेख्ने भाषा
+var banner = `रत्न ` + version.Nepali() + ` — नेपालीमा प्रोग्राम लेख्ने भाषा
 कोड लेखेर Enter थिच्नुस्। निस्कन "बिदा" लेख्नुस् वा Ctrl+D थिच्नुस्।
 :ne  अंग्रेजी अक्षरमा नेपाली लेख्ने ("namaste" bhan → "नमस्ते" भन)   :en  बन्द`
 

@@ -1,5 +1,8 @@
 # रत्न (Ratna)
 
+[![Release](https://img.shields.io/github/v/release/bishalramdam/ratna)](https://github.com/bishalramdam/ratna/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A small programming language you write in **everyday spoken Nepali**. It takes
 its style from Ruby, and its word order from Nepali grammar: **subject, then
 object, then verb**. The verb or keyword comes at the end, just like in speech.
@@ -20,7 +23,47 @@ object, then verb**. The verb or keyword comes at the end, just like in speech.
 
 Read it aloud: *"न दुईभन्दा सानो छ भने न फर्काउ… शून्यदेखि दशसम्म मा हरेक क, … भन"*.
 
+## Install
+
+**Download a ready-made program** (no Go needed) from the
+[latest release](https://github.com/bishalramdam/ratna/releases/latest):
+
+| System | File |
+|---|---|
+| macOS, Apple silicon (M1 and newer) | `ratna-vX.Y.Z-darwin-arm64.tar.gz` |
+| macOS, Intel | `ratna-vX.Y.Z-darwin-amd64.tar.gz` |
+| Linux | `ratna-vX.Y.Z-linux-amd64.tar.gz` (or `-arm64`) |
+| Windows | `ratna-vX.Y.Z-windows-amd64.zip` (or `-arm64`) |
+
+Unpack it and put `ratna` (or `ratna.exe`) in a folder on your `PATH`. On
+macOS, the first run may be blocked because the program isn't signed. Allow it
+with `xattr -d com.apple.quarantine ratna`.
+
+```sh
+tar -xzf ratna-v0.1.0-darwin-arm64.tar.gz
+sudo mv ratna-v0.1.0-darwin-arm64/ratna /usr/local/bin/
+ratna -version            # रत्न ०.१.० (v0.1.0)
+```
+
+**Or build it from source** with [Go](https://go.dev/dl/) 1.24 or newer:
+
+```sh
+git clone https://github.com/bishalramdam/ratna.git
+cd ratna
+go install ./cmd/ratna    # puts ratna in ~/go/bin
+```
+
+Your terminal needs a font with Devanagari letters to show रत्न code and output
+correctly.
+
 ## Run it
+
+```sh
+ratna                                  # interactive prompt (REPL)
+ratna examples/नमस्ते.ra               # run a file
+```
+
+From a clone of the source, without installing:
 
 ```sh
 go run ./cmd/ratna                                # interactive prompt (REPL)
@@ -403,3 +446,23 @@ python3 bench/run.py -n 10  # more runs for steadier numbers
 go test ./internal/vm ./internal/evaluator -bench=Fib20 -benchmem               # the two engines side by side
 go test ./internal/vm -bench=Fib -cpuprofile=cpu.out && go tool pprof -top vm.test cpu.out
 ```
+
+## Versions
+
+Releases follow [semantic versioning](https://semver.org). While the version
+starts with 0, the language may still change between releases.
+[`CHANGELOG.md`](CHANGELOG.md) lists what each release contains, and
+`ratna -version` shows which one you have.
+
+To make a release: update `Version` in `internal/version/version.go` and
+`CHANGELOG.md`, commit, then tag and build the archives:
+
+```sh
+git tag -a v0.2.0 -m "रत्न v0.2.0" && git push origin v0.2.0
+scripts/release.sh 0.2.0     # writes dist/*.tar.gz, *.zip and checksums.txt
+gh release create v0.2.0 dist/* --title "रत्न v0.2.0" --notes-file <notes>
+```
+
+## License
+
+[MIT](LICENSE) © 2026 Bishal Ramdam

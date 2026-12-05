@@ -22,7 +22,8 @@ Last updated: 2026-11-30.
 ```
 ratna/
 ├── cmd/ratna/      the ratna command (main.go: flags, runs a file or the REPL)
-├── internal/       the language implementation (13 Go packages, see ARCHITECTURE.md)
+├── internal/       the language implementation (14 Go packages, see ARCHITECTURE.md;
+│                   internal/version holds the release number)
 ├── stdlib/         library modules written in रत्न (embedded into the binary)
 ├── tests/          whole-program tests: every example, the self-hosted interpreter
 ├── examples/       example programs; examples/मोड्युल/ uses ल्याउ
@@ -30,7 +31,10 @@ ratna/
 ├── api/            the public Go API for programs that embed or extend रत्न
 ├── editors/        VS Code/JetBrains grammar, GoLand templates and typing plugin
 ├── bench/          benchmarks against Python, Ruby, Go, Rust
-└── docs/           these docs
+├── scripts/        release.sh: builds the release archives into dist/
+├── docs/           these docs
+├── CHANGELOG.md    what each release contains
+└── LICENSE         MIT
 ```
 
 `internal/` means other Go modules can't import these packages: रत्न is a

@@ -12,3 +12,9 @@ editors/goland-nepali-typing/build/
 
 # macOS
 .DS_Store
+
+# Release archives (scripts/release.sh)
+/dist/
+
+# Personal learning experiment (kept local)
+/experiment/
